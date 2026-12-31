@@ -16,4 +16,6 @@ They are in `extension.ron`, which **Open Manifest** in the Extensions view open
 
 ## The Discord application
 
-Discord shows the name of an application that is registered with it. To register one, open the [Discord Developer Portal](https://discord.com/developers/applications), create an application named "HermuxCode" and copy its **Application ID** into `application_id`. The id is public, not a secret. Never put the client secret or a bot token into the manifest.
+Discord shows the name of an application that is registered with it. The extension comes with the id of the one named "HermuxCode", so there is nothing to set up.
+
+To show another name, create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its **Application ID** into `application_id`. The id is public, not a secret. Never put the client secret or a bot token into the manifest.
