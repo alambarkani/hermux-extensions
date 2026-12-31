@@ -4,11 +4,18 @@ The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-c
 
 | Extension | What it adds |
 | --- | --- |
+| [Discord Presence](discord-presence) | Shows what you are working on in your Discord profile |
 | [Rust](rust-language) | Renaming symbols with rust-analyzer |
 
 ## Develop
 
 Every extension has a folder of its own, named with lowercase letters, digits and hyphens. The [documentation of HermuxCode](https://github.com/alambarkani/hermux-code/blob/main/docs/extensions.md) describes what belongs into its `extension.ron`.
+
+Programs that an extension brings along have their source in `programs`, in a folder with the name of the extension. This builds them into the `bin` folders of the extensions, which Git ignores:
+
+```powershell
+.\build.ps1
+```
 
 To try an extension without publishing it, link its folder into the extensions folder of HermuxCode, here for `rust-language`:
 
@@ -22,7 +29,7 @@ Run **Extensions: Reload Extensions** in the command palette after each change.
 
 This repository holds the sources. Editors only see what has been copied to the marketplace:
 
-1. Raise the `version` in `extension.ron` and commit the change here.
+1. Raise the `version` in `extension.ron`, run `build.ps1` and commit the change here.
 2. In a clone of the marketplace next to this repository, run:
 
    ```powershell

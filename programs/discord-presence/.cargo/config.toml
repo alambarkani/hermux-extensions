@@ -1,0 +1,4 @@
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"
+# Without this, the program needs a Visual C++ runtime that new computers lack.
+rustflags = ["-C", "target-feature=+crt-static"]

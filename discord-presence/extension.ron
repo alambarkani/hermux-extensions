@@ -1,0 +1,15 @@
+(
+    name: "Discord Presence",
+    version: "0.1.0",
+    description: "Shows the names of your open file and folder in your Discord profile.",
+    background_programs: [
+        (
+            command: "bin/discord-presence",
+            settings: {
+                "application_id": "",
+                "show_file": true,
+                "show_folder": true,
+            },
+        ),
+    ],
+)

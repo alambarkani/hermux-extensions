@@ -1,0 +1,19 @@
+# Discord Presence for HermuxCode
+
+Shows in your Discord profile that you are using HermuxCode, for how long, and the names of the open file and folder. Everybody who can see your profile can see these names. Paths and contents are never sent.
+
+Needs HermuxCode 0.4.0 or newer on Windows, and the Discord application on the same computer. The browser version of Discord does not work. In Discord, **Settings > Activity Privacy** has to allow sharing your activity.
+
+## Settings
+
+They are in `extension.ron`, which **Open Manifest** in the Extensions view opens. Run **Extensions: Reload Extensions** after a change. An update replaces the file, so note your changes.
+
+| Setting | Meaning |
+| --- | --- |
+| `application_id` | The Discord application whose name is shown, see below |
+| `show_file` | With `false`, only the language is shown, for example "Editing Rust" |
+| `show_folder` | With `false`, the name of the folder is hidden |
+
+## The Discord application
+
+Discord shows the name of an application that is registered with it. To register one, open the [Discord Developer Portal](https://discord.com/developers/applications), create an application named "HermuxCode" and copy its **Application ID** into `application_id`. The id is public, not a secret. Never put the client secret or a bot token into the manifest.
