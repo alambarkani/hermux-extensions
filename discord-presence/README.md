@@ -13,3 +13,7 @@ Open **Discord Presence** in the Extensions view and choose **Settings**. Change
 A presence belongs to an application that is registered with Discord. The extension comes with the id of the one named "HermuxCode", so there is nothing to set up.
 
 To use your own, create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its **Application ID** into `application_id` in `extension.ron`. An update replaces that file, so keep the id. The id is public, not a secret. Never put the client secret or a bot token into the manifest.
+
+## Licenses
+
+The extension is available under the MIT license. The libraries in its program have licenses of their own. Both are in the `licenses` folder.

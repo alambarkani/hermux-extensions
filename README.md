@@ -45,3 +45,7 @@ This repository holds the sources. Editors only see what has been copied to the 
    ```
 
 3. Commit and push the marketplace.
+
+## License
+
+[MIT](LICENSE). What the extensions contain from others has licenses of its own: [rust-analyzer](rust-language/licenses), the [libraries](discord-presence/licenses/THIRD-PARTY-NOTICES.txt) in Discord Presence and its [file type logos](programs/discord-presence/logos/LICENSE.txt).
