@@ -5,7 +5,7 @@ The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-c
 | Extension | What it adds |
 | --- | --- |
 | [Discord Presence](discord-presence) | Shows what you are working on in your Discord profile |
-| [Rust](rust-language) | Renaming symbols with rust-analyzer |
+| [Rust](rust-language) | Renaming symbols with rust-analyzer, which is included |
 
 ## Develop
 
@@ -15,6 +15,12 @@ Programs that an extension brings along have their source in `programs`, in a fo
 
 ```powershell
 .\build.ps1
+```
+
+The Rust extension includes the official release of rust-analyzer. This downloads it into the `bin` folder, and names the release and its checksum:
+
+```powershell
+.\bundle-rust-analyzer.ps1
 ```
 
 The file type logos of Discord Presence are drawn from the icons of HermuxCode. After these change, run `programs\discord-presence\make-logos.ps1` with a clone of `hermux-code` next to this repository.
@@ -31,7 +37,7 @@ Run **Extensions: Reload Extensions** in the command palette after each change.
 
 This repository holds the sources. Editors only see what has been copied to the marketplace:
 
-1. Raise the `version` in `extension.ron`, run `build.ps1` and commit the change here.
+1. Raise the `version` in `extension.ron`, run `build.ps1` or `bundle-rust-analyzer.ps1` if the extension has a `bin` folder, and commit the change here.
 2. In a clone of the marketplace next to this repository, run:
 
    ```powershell
