@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-Needs a HermuxCode version after 0.6.1.
+Needs HermuxCode 0.7.0 or later.
 
 - Suggests code while you type, and adds the imports that a suggestion needs.
 - Shows the parameters of the call that you are writing.
