@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+Needs HermuxCode 0.8.0 or later.
+
+- Shows the errors and warnings of the Rust compiler whenever a file is saved, by running `cargo check`. Mistakes that rust-analyzer finds by itself appear while typing.
+- Goes to the definition of a symbol, also in dependencies and the standard library.
+
 ## 0.3.0
 
 Needs HermuxCode 0.7.0 or later.

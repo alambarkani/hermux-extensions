@@ -5,7 +5,7 @@ The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-c
 | Extension | What it adds |
 | --- | --- |
 | [Discord Presence](discord-presence) | Shows what you are working on in your Discord profile |
-| [Rust](rust-language) | Suggestions, parameter hints, explanations, colors by meaning and renaming with rust-analyzer, which is included |
+| [Rust](rust-language) | Suggestions, parameter hints, explanations, errors, definitions, colors by meaning and renaming with rust-analyzer, which is included |
 
 ## Develop
 

@@ -5,6 +5,8 @@ IntelliSense for Rust with [rust-analyzer](https://rust-analyzer.github.io/), wh
 - Suggestions while typing, which also add missing imports
 - Hints for the parameters of a call
 - Types and documentation of what the pointer is on
+- Errors and warnings, while typing and from `cargo check` after saving
+- Going to definitions, also in dependencies and the standard library
 - Colors by meaning
 - Renaming symbols across a project
 
@@ -33,6 +35,9 @@ Open the folder with the `Cargo.toml`, not only a single file. rust-analyzer sta
 | `Tab` | Goes to the next parameter of an inserted call |
 | `Ctrl+Shift+Space` | Shows the parameters of the call around the cursor |
 | `Ctrl+K Ctrl+I` | Explains the symbol at the cursor |
+| `F12` or `Ctrl` and a click | Goes to the definition of a symbol |
+| `F8` or `Shift+F8` | Goes to the next or previous problem in the file |
+| `Ctrl+Shift+M` | Lists the problems of the project |
 | `F2` | Renames the symbol at the cursor |
 | `Escape` | Closes what is open |
 
@@ -46,12 +51,12 @@ rust-analyzer tells which words are methods, macros, parameters and so on, and t
 
 ```ron
 initialization_options: {
-    "checkOnSave": false,
+    "checkOnSave": true,
     "cargo": { "features": "all" },
 },
 ```
 
-`checkOnSave` is off because HermuxCode does not show errors from language servers yet, so `cargo check` would run for nothing.
+`checkOnSave` runs `cargo check` after saving, which finds everything that the compiler does. In a large project this can take a while, and other `cargo` commands wait for it. Set it to `false` to only see what rust-analyzer finds by itself.
 
 ## Licenses
 
