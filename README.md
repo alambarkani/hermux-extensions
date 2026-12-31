@@ -1,0 +1,32 @@
+# HermuxCode Extensions
+
+The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-code). Install them in its Extensions view (`Ctrl+Shift+X`), which gets them from the [marketplace](https://github.com/alambarkani/hermux-marketplace).
+
+| Extension | What it adds |
+| --- | --- |
+| [Rust](rust-language) | Renaming symbols with rust-analyzer |
+
+## Develop
+
+Every extension has a folder of its own, named with lowercase letters, digits and hyphens. The [documentation of HermuxCode](https://github.com/alambarkani/hermux-code/blob/main/docs/extensions.md) describes what belongs into its `extension.ron`.
+
+To try an extension without publishing it, link its folder into the extensions folder of HermuxCode, here for `rust-language`:
+
+```powershell
+New-Item -ItemType Junction -Path "$env:APPDATA\HermuxCode-egui\extensions\rust-language" -Target "$PWD\rust-language"
+```
+
+Run **Extensions: Reload Extensions** in the command palette after each change.
+
+## Publish
+
+This repository holds the sources. Editors only see what has been copied to the marketplace:
+
+1. Raise the `version` in `extension.ron` and commit the change here.
+2. In a clone of the marketplace next to this repository, run:
+
+   ```powershell
+   cargo run --manifest-path tool/Cargo.toml -- add ..\hermux-extensions\rust-language
+   ```
+
+3. Commit and push the marketplace.

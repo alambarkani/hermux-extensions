@@ -1,0 +1,14 @@
+(
+    name: "Rust",
+    version: "0.1.0",
+    description: "Connects Rust files to rust-analyzer.",
+    language_servers: [
+        (
+            command: "rust-analyzer",
+            languages: { "Rust": "rust" },
+            initialization_options: {
+                "checkOnSave": false,
+            },
+        ),
+    ],
+)
