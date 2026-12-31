@@ -10,12 +10,14 @@ They are in `extension.ron`, which **Open Manifest** in the Extensions view open
 
 | Setting | Meaning |
 | --- | --- |
-| `application_id` | The Discord application whose name is shown, see below |
+| `application_id` | The Discord application the presence belongs to, see below |
+| `name` | The name shown, for example `"Code"` |
+| `logo` | `"hermuxcode"`, or `"file_type"` for the icon of the open file. Without an open file, it is always the logo of HermuxCode |
 | `show_file` | With `false`, only the language is shown, for example "Editing Rust" |
 | `show_folder` | With `false`, the name of the folder is hidden |
 
 ## The Discord application
 
-Discord shows the name of an application that is registered with it. The extension comes with the id of the one named "HermuxCode", so there is nothing to set up.
+A presence belongs to an application that is registered with Discord. The extension comes with the id of the one named "HermuxCode", so there is nothing to set up.
 
-To show another name, create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its **Application ID** into `application_id`. The id is public, not a secret. Never put the client secret or a bot token into the manifest.
+To use your own, create an application in the [Discord Developer Portal](https://discord.com/developers/applications) and copy its **Application ID** into `application_id`. The id is public, not a secret. Never put the client secret or a bot token into the manifest.

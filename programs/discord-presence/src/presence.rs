@@ -1,9 +1,8 @@
 use serde_json::{Value, json};
 
-use crate::editor::{Settings, WorkState};
+use crate::editor::{Logo, Settings, WorkState};
+use crate::logo;
 
-const LOGO_URL: &str =
-    "https://raw.githubusercontent.com/alambarkani/hermux-code/main/assets/branding/HermuxCode_AppIcon.png";
 /// Discord refuses longer texts.
 const MAX_TEXT_CHARS: usize = 128;
 
@@ -21,12 +20,25 @@ pub fn presence(settings: &Settings, state: &WorkState, started_at: u128) -> Val
     let mut activity = json!({
         "details": shortened(&file.unwrap_or_else(|| "Looking around".to_owned())),
         "timestamps": {"start": started_at},
-        "assets": {"large_image": LOGO_URL, "large_text": "HermuxCode"},
+        "assets": picture(settings.logo, state),
     });
+    if !settings.name.is_empty() {
+        activity["name"] = json!(shortened(&settings.name));
+    }
     if let Some(folder) = folder {
         activity["state"] = json!(shortened(&folder));
     }
     activity
+}
+
+fn picture(logo: Logo, state: &WorkState) -> Value {
+    match (logo, &state.file) {
+        (Logo::FileType, Some(file)) => json!({
+            "large_image": logo::of_file_type(name_of(file)),
+            "large_text": state.language.as_deref().unwrap_or("File"),
+        }),
+        _ => json!({"large_image": logo::HERMUXCODE, "large_text": "HermuxCode"}),
+    }
 }
 
 fn name_of(path: &str) -> &str {
@@ -46,7 +58,13 @@ mod tests {
     use super::*;
 
     fn settings(show_file: bool, show_folder: bool) -> Settings {
-        Settings { application_id: String::new(), show_file, show_folder }
+        Settings {
+            application_id: String::new(),
+            name: String::new(),
+            logo: Logo::Hermuxcode,
+            show_file,
+            show_folder,
+        }
     }
 
     fn state() -> WorkState {
@@ -72,6 +90,17 @@ mod tests {
         assert_eq!(activity["details"], "Editing Rust");
         let text = activity.to_string();
         assert!(!text.contains("main.rs") && !text.contains("secret-project"));
+    }
+
+    #[test]
+    fn name_and_logo_can_be_chosen() {
+        let usual = presence(&settings(true, true), &state(), 5);
+        assert_eq!((usual.get("name"), &usual["assets"]["large_image"]), (None, &json!(logo::HERMUXCODE)));
+        let chosen = Settings { name: "Code".to_owned(), logo: Logo::FileType, ..settings(true, true) };
+        let activity = presence(&chosen, &state(), 5);
+        assert_eq!((&activity["name"], &activity["assets"]["large_text"]), (&json!("Code"), &json!("Rust")));
+        assert!(activity["assets"]["large_image"].as_str().unwrap().ends_with("/rust.png"));
+        assert_eq!(presence(&chosen, &WorkState::default(), 5)["assets"]["large_image"], logo::HERMUXCODE);
     }
 
     #[test]

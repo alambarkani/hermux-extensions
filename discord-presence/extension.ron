@@ -7,6 +7,8 @@
             command: "bin/discord-presence",
             settings: {
                 "application_id": "1587454712033312830",
+                "name": "HermuxCode",
+                "logo": "hermuxcode",
                 "show_file": true,
                 "show_folder": true,
             },

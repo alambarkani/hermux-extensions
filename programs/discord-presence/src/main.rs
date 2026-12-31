@@ -2,6 +2,7 @@
 
 mod discord;
 mod editor;
+mod logo;
 mod presence;
 
 use std::process::ExitCode;

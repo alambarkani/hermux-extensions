@@ -17,6 +17,8 @@ Programs that an extension brings along have their source in `programs`, in a fo
 .\build.ps1
 ```
 
+The file type logos of Discord Presence are drawn from the icons of HermuxCode. After these change, run `programs\discord-presence\make-logos.ps1` with a clone of `hermux-code` next to this repository.
+
 To try an extension without publishing it, link its folder into the extensions folder of HermuxCode, here for `rust-language`:
 
 ```powershell
