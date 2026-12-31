@@ -1,12 +1,12 @@
 # Rust for HermuxCode
 
-Renames symbols (`F2`) across a project with [rust-analyzer](https://rust-analyzer.github.io/), which is included.
+Colors code by its meaning and renames symbols (`F2`) across a project with [rust-analyzer](https://rust-analyzer.github.io/), which is included.
 
 ## Requirements
 
 - Windows with a 64-bit Intel or AMD processor
 - [Rust](https://rustup.rs/) with `cargo`, which rust-analyzer needs to load projects
-- Recommended: the sources of the standard library, to understand types such as `Vec`. Without them, some symbols may not be found:
+- Recommended: the sources of the standard library, to understand types such as `Vec`. Without them, their names look like mistakes and some symbols may not be found:
 
   ```powershell
   rustup component add rust-src
@@ -17,6 +17,10 @@ The rustup component `rust-analyzer` is not needed.
 ## Use
 
 Open the folder with the `Cargo.toml`, not only a single file. rust-analyzer starts with the first Rust file and needs a moment to load the project, longer for large ones. Until then, renaming answers "No references found at position", "content modified" or "The language server found nothing to change." and changes nothing. Try again shortly after.
+
+## Colors
+
+rust-analyzer tells which words are methods, macros, parameters and so on, and the theme of HermuxCode colors them. Names that it cannot find have the plain text color. This can include code that is left out for your system, such as after `#[cfg(target_os = "linux")]`. While a project loads, the colors only go by the look of the code.
 
 ## Settings
 
