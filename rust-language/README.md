@@ -1,6 +1,12 @@
 # Rust for HermuxCode
 
-Colors code by its meaning and renames symbols (`F2`) across a project with [rust-analyzer](https://rust-analyzer.github.io/), which is included.
+IntelliSense for Rust with [rust-analyzer](https://rust-analyzer.github.io/), which is included:
+
+- Suggestions while typing, which also add missing imports
+- Hints for the parameters of a call
+- Types and documentation of what the pointer is on
+- Colors by meaning
+- Renaming symbols across a project
 
 ## Requirements
 
@@ -16,7 +22,19 @@ The rustup component `rust-analyzer` is not needed.
 
 ## Use
 
-Open the folder with the `Cargo.toml`, not only a single file. rust-analyzer starts with the first Rust file and needs a moment to load the project, longer for large ones. Until then, renaming answers "No references found at position", "content modified" or "The language server found nothing to change." and changes nothing. Try again shortly after.
+Open the folder with the `Cargo.toml`, not only a single file. rust-analyzer starts with the first Rust file and needs a moment to load the project, longer for large ones. Until then, there are few or no suggestions, and renaming answers "No references found at position", "content modified" or "The language server found nothing to change." and changes nothing. Try again shortly after.
+
+## Keys
+
+| Key | Effect |
+| --- | --- |
+| `Ctrl+Space` | Shows suggestions, which also happens while typing |
+| `Enter` or `Tab` | Inserts the selected suggestion |
+| `Tab` | Goes to the next parameter of an inserted call |
+| `Ctrl+Shift+Space` | Shows the parameters of the call around the cursor |
+| `Ctrl+K Ctrl+I` | Explains the symbol at the cursor |
+| `F2` | Renames the symbol at the cursor |
+| `Escape` | Closes what is open |
 
 ## Colors
 
