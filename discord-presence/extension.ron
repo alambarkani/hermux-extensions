@@ -1,17 +1,43 @@
 (
     name: "Discord Presence",
-    version: "0.1.0",
+    version: "0.2.0",
     description: "Shows the names of your open file and folder in your Discord profile.",
     background_programs: [
         (
             command: "bin/discord-presence",
             settings: {
                 "application_id": "1587454712033312830",
-                "name": "HermuxCode",
-                "logo": "hermuxcode",
-                "show_file": true,
-                "show_folder": true,
             },
+        ),
+    ],
+    settings: [
+        (
+            key: "name",
+            title: "Name",
+            description: "Shown as what you are using, for example Code.",
+            default: "HermuxCode",
+        ),
+        (
+            key: "logo",
+            title: "Logo",
+            description: "Without an open file, it is always the logo of HermuxCode.",
+            default: "hermuxcode",
+            choices: [
+                (value: "hermuxcode", label: "HermuxCode"),
+                (value: "file_type", label: "Type of the open file"),
+            ],
+        ),
+        (
+            key: "show_file",
+            title: "File Name",
+            description: "Off shows only the language, for example \"Editing Rust\".",
+            default: true,
+        ),
+        (
+            key: "show_folder",
+            title: "Folder Name",
+            description: "Off hides which folder is open.",
+            default: true,
         ),
     ],
 )
