@@ -14,6 +14,9 @@ namespace HermuxCode.Ide.ProjectFiles
         // Unity sets serialized fields that the compiler believes to be unused.
         private const string WarningsAboutSerializedFields = "0169;0649";
         private const string ConflictingReferenceVersions = "MSB3277";
+        // MSBuild searches for default items even though they are disabled. Without this, every
+        // assembly makes it go through the whole Unity project, including Library.
+        private const string Everything = "**/*";
 
         public static string NameFor(Assembly assembly)
         {
@@ -53,6 +56,7 @@ namespace HermuxCode.Ide.ProjectFiles
                 new XElement("NoStdLib", true),
                 new XElement("NoConfig", true),
                 new XElement("EnableDefaultItems", false),
+                new XElement("DefaultItemExcludes", Everything),
                 new XElement("GenerateAssemblyInfo", false),
                 new XElement("GenerateTargetFrameworkAttribute", false),
                 new XElement("AssemblyName", assembly.name),

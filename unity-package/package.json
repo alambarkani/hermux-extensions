@@ -1,7 +1,7 @@
 {
   "name": "com.hermuxcode.ide",
   "displayName": "HermuxCode Editor",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "unity": "6000.0",
   "description": "Opens scripts and errors in HermuxCode at their line, and keeps the C# project files current that its suggestions need.",
   "author": {
