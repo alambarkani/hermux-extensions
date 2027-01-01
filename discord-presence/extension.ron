@@ -1,6 +1,6 @@
 (
     name: "Discord Presence",
-    version: "0.2.0",
+    version: "0.2.1",
     description: "Shows the names of your open file and folder in your Discord profile.",
     background_programs: [
         (

@@ -9,6 +9,7 @@ IntelliSense for Rust with [rust-analyzer](https://rust-analyzer.github.io/), wh
 - Going to definitions, also in dependencies and the standard library
 - Colors by meaning
 - Renaming symbols across a project
+- Formatting with `rustfmt`, quick fixes and refactorings, and finding all references, with HermuxCode 0.11.0 or later
 
 ## Requirements
 
@@ -18,6 +19,12 @@ IntelliSense for Rust with [rust-analyzer](https://rust-analyzer.github.io/), wh
 
   ```powershell
   rustup component add rust-src
+  ```
+
+- For formatting: `rustfmt`, which rustup installs by default. Otherwise:
+
+  ```powershell
+  rustup component add rustfmt
   ```
 
 The rustup component `rust-analyzer` is not needed.
@@ -39,6 +46,9 @@ Open the folder with the `Cargo.toml`, not only a single file. rust-analyzer sta
 | `F8` or `Shift+F8` | Goes to the next or previous problem in the file |
 | `Ctrl+Shift+M` | Lists the problems of the project |
 | `F2` | Renames the symbol at the cursor |
+| `Shift+F12` | Lists all references to the symbol at the cursor |
+| `Ctrl+.` | Shows quick fixes and refactorings for the cursor or the selection |
+| `Shift+Alt+F` | Formats the file. **Format on Save** in the settings does it whenever you save |
 | `Escape` | Closes what is open |
 
 ## Colors

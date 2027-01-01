@@ -1,6 +1,6 @@
 (
     name: "Rust",
-    version: "0.4.0",
+    version: "0.4.1",
     description: "Understands Rust with rust-analyzer, which is included.",
     language_servers: [
         (

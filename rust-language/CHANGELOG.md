@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Describes what HermuxCode 0.11.0 adds: formatting, quick fixes and finding all references. Earlier versions of HermuxCode still work without them.
+
 ## 0.4.0
 
 Needs HermuxCode 0.8.0 or later.
