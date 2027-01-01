@@ -1,7 +1,7 @@
 (
     name: "Unity",
-    version: "0.1.0",
-    minimum_editor_version: "1.1.0",
+    version: "0.2.0",
+    minimum_editor_version: "1.2.0",
     description: "Suggests and explains the messages that Unity sends to scripts, such as Update and OnCollisionEnter.",
     language_servers: [
         (
@@ -9,5 +9,14 @@
             languages: { "C#": "csharp" },
             is_supplement: true,
         ),
+    ],
+    hidden_files: [
+        (
+            with_file: "ProjectSettings/ProjectVersion.txt",
+            patterns: ["*.meta", "/*.csproj", "/*.csproj.user", "/*.sln", "/*.slnx"],
+        ),
+    ],
+    companion_files: [
+        (with_file: "ProjectSettings/ProjectVersion.txt", ending: ".meta"),
     ],
 )
