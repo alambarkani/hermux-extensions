@@ -4,6 +4,7 @@ The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-c
 
 | Extension | What it adds |
 | --- | --- |
+| [C#](csharp-language) | Suggestions, parameter hints, explanations, errors, quick fixes, formatting, definitions, references, colors by meaning and renaming with csharp-ls, which is included. Needs the .NET 11 SDK |
 | [Discord Presence](discord-presence) | Shows what you are working on in your Discord profile |
 | [Rust](rust-language) | Suggestions, parameter hints, explanations, errors, quick fixes, formatting, definitions, references, colors by meaning and renaming with rust-analyzer, which is included |
 
@@ -23,6 +24,12 @@ The Rust extension includes the official release of rust-analyzer. This download
 .\bundle-rust-analyzer.ps1
 ```
 
+The C# extension includes the official release of csharp-ls from NuGet in the same way:
+
+```powershell
+.\bundle-csharp-ls.ps1
+```
+
 The file type logos of Discord Presence are drawn from the icons of HermuxCode. After these change, run `programs\discord-presence\make-logos.ps1` with a clone of `hermux-code` next to this repository.
 
 To try an extension without publishing it, link its folder into the extensions folder of HermuxCode, here for `rust-language`:
@@ -37,7 +44,7 @@ Run **Extensions: Reload Extensions** in the command palette after each change.
 
 This repository holds the sources. Editors only see what has been copied to the marketplace:
 
-1. Raise the `version` in `extension.ron`, run `build.ps1` or `bundle-rust-analyzer.ps1` if the extension has a `bin` folder, and commit the change here.
+1. Raise the `version` in `extension.ron`, run `build.ps1`, `bundle-rust-analyzer.ps1` or `bundle-csharp-ls.ps1` if the extension has a `bin` folder, and commit the change here.
 2. In a clone of the marketplace next to this repository, run:
 
    ```powershell
@@ -48,4 +55,4 @@ This repository holds the sources. Editors only see what has been copied to the 
 
 ## License
 
-[MIT](LICENSE). What the extensions contain from others has licenses of its own: [rust-analyzer](rust-language/licenses), the [libraries](discord-presence/licenses/THIRD-PARTY-NOTICES.txt) in Discord Presence and its [file type logos](programs/discord-presence/logos/LICENSE.txt).
+[MIT](LICENSE). What the extensions contain from others has licenses of its own: [rust-analyzer](rust-language/licenses), [csharp-ls](csharp-language/licenses) and its libraries, the [libraries](discord-presence/licenses/THIRD-PARTY-NOTICES.txt) in Discord Presence and its [file type logos](programs/discord-presence/logos/LICENSE.txt).
