@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0
+
+- HermuxCode can be chosen as the external script editor.
+- Scripts and errors open at their line, in the window that already shows the project.
+- Writes C# project files and a solution, and keeps them current.

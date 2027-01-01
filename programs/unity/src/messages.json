@@ -1,0 +1,538 @@
+{
+  "MonoBehaviour": [
+    {
+      "name": "Awake",
+      "summary": "Called once when the object is loaded, before any `Start`. The place to set up what the script itself needs."
+    },
+    {
+      "name": "Start",
+      "can_be_coroutine": true,
+      "summary": "Called once before the first `Update`, after the `Awake` of all objects in the scene. The place to talk to other objects."
+    },
+    {
+      "name": "Update",
+      "summary": "Called every frame. Multiply movement by `Time.deltaTime`, because frames take different times."
+    },
+    {
+      "name": "FixedUpdate",
+      "summary": "Called at a fixed interval, as often as the physics is simulated. The place to move a `Rigidbody`."
+    },
+    {
+      "name": "LateUpdate",
+      "summary": "Called every frame after all `Update`. The place for cameras that follow something."
+    },
+    {
+      "name": "OnEnable",
+      "summary": "Called when the script becomes enabled and active. The place to subscribe to events."
+    },
+    {
+      "name": "OnDisable",
+      "summary": "Called when the script becomes disabled or inactive, also before it is destroyed. The place to unsubscribe from events."
+    },
+    {
+      "name": "OnDestroy",
+      "summary": "Called when the object is destroyed, if it was active before."
+    },
+    {
+      "name": "OnValidate",
+      "summary": "Called in the editor when the script is loaded or a value changes in the Inspector. The place to keep values in their limits."
+    },
+    {
+      "name": "Reset",
+      "can_be_coroutine": true,
+      "summary": "Called in the editor when the component is added or **Reset** is chosen. The place for default values."
+    },
+    {
+      "name": "OnCollisionEnter",
+      "parameters": "Collision collision",
+      "can_be_coroutine": true,
+      "summary": "Called when this collider starts to touch another one. One of them needs a `Rigidbody` that is not kinematic."
+    },
+    {
+      "name": "OnCollisionStay",
+      "parameters": "Collision collision",
+      "can_be_coroutine": true,
+      "summary": "Called at every physics step while this collider touches another one."
+    },
+    {
+      "name": "OnCollisionExit",
+      "parameters": "Collision collision",
+      "can_be_coroutine": true,
+      "summary": "Called when this collider no longer touches another one."
+    },
+    {
+      "name": "OnCollisionEnter2D",
+      "parameters": "Collision2D collision",
+      "can_be_coroutine": true,
+      "summary": "Called when this collider starts to touch another one in 2D physics."
+    },
+    {
+      "name": "OnCollisionStay2D",
+      "parameters": "Collision2D collision",
+      "can_be_coroutine": true,
+      "summary": "Called at every physics step while this collider touches another one in 2D physics."
+    },
+    {
+      "name": "OnCollisionExit2D",
+      "parameters": "Collision2D collision",
+      "can_be_coroutine": true,
+      "summary": "Called when this collider no longer touches another one in 2D physics."
+    },
+    {
+      "name": "OnTriggerEnter",
+      "parameters": "Collider other",
+      "can_be_coroutine": true,
+      "summary": "Called when another collider enters a trigger. One of the two has to be a trigger, and one needs a `Rigidbody`."
+    },
+    {
+      "name": "OnTriggerStay",
+      "parameters": "Collider other",
+      "can_be_coroutine": true,
+      "summary": "Called at nearly every physics step while another collider is inside of a trigger."
+    },
+    {
+      "name": "OnTriggerExit",
+      "parameters": "Collider other",
+      "can_be_coroutine": true,
+      "summary": "Called when another collider leaves a trigger."
+    },
+    {
+      "name": "OnTriggerEnter2D",
+      "parameters": "Collider2D other",
+      "can_be_coroutine": true,
+      "summary": "Called when another collider enters a trigger in 2D physics."
+    },
+    {
+      "name": "OnTriggerStay2D",
+      "parameters": "Collider2D other",
+      "can_be_coroutine": true,
+      "summary": "Called at nearly every physics step while another collider is inside of a trigger in 2D physics."
+    },
+    {
+      "name": "OnTriggerExit2D",
+      "parameters": "Collider2D other",
+      "can_be_coroutine": true,
+      "summary": "Called when another collider leaves a trigger in 2D physics."
+    },
+    {
+      "name": "OnControllerColliderHit",
+      "parameters": "ControllerColliderHit hit",
+      "can_be_coroutine": true,
+      "summary": "Called when the `CharacterController` of this object hits a collider while it moves."
+    },
+    {
+      "name": "OnJointBreak",
+      "parameters": "float breakForce",
+      "can_be_coroutine": true,
+      "summary": "Called when a joint of this object breaks, with the force that broke it."
+    },
+    {
+      "name": "OnJointBreak2D",
+      "parameters": "Joint2D joint",
+      "can_be_coroutine": true,
+      "summary": "Called when a 2D joint of this object breaks."
+    },
+    {
+      "name": "OnMouseDown",
+      "can_be_coroutine": true,
+      "summary": "Called when a mouse button is pressed over the collider of this object."
+    },
+    {
+      "name": "OnMouseDrag",
+      "can_be_coroutine": true,
+      "summary": "Called every frame while the mouse button that was pressed over the collider is held down."
+    },
+    {
+      "name": "OnMouseEnter",
+      "can_be_coroutine": true,
+      "summary": "Called when the pointer moves onto the collider of this object."
+    },
+    {
+      "name": "OnMouseExit",
+      "can_be_coroutine": true,
+      "summary": "Called when the pointer leaves the collider of this object."
+    },
+    {
+      "name": "OnMouseOver",
+      "can_be_coroutine": true,
+      "summary": "Called every frame while the pointer is over the collider of this object."
+    },
+    {
+      "name": "OnMouseUp",
+      "can_be_coroutine": true,
+      "summary": "Called when the mouse button that was pressed over the collider is released, wherever the pointer is."
+    },
+    {
+      "name": "OnMouseUpAsButton",
+      "can_be_coroutine": true,
+      "summary": "Called when the mouse button is released over the same collider that it was pressed on."
+    },
+    {
+      "name": "OnBecameVisible",
+      "can_be_coroutine": true,
+      "summary": "Called when a camera starts to see the renderer of this object. The Scene view counts as a camera."
+    },
+    {
+      "name": "OnBecameInvisible",
+      "can_be_coroutine": true,
+      "summary": "Called when no camera sees the renderer of this object any more."
+    },
+    {
+      "name": "OnWillRenderObject",
+      "can_be_coroutine": true,
+      "summary": "Called once for every camera that sees this object, before it is drawn."
+    },
+    {
+      "name": "OnRenderObject",
+      "summary": "Called after a camera has drawn the scene. The place to draw with `GL` or `Graphics.DrawMeshNow`."
+    },
+    {
+      "name": "OnPreCull",
+      "can_be_coroutine": true,
+      "summary": "Called before the camera of this object decides what it sees. Only in the Built-in Render Pipeline."
+    },
+    {
+      "name": "OnPreRender",
+      "can_be_coroutine": true,
+      "summary": "Called before the camera of this object draws the scene. Only in the Built-in Render Pipeline."
+    },
+    {
+      "name": "OnPostRender",
+      "can_be_coroutine": true,
+      "summary": "Called after the camera of this object has drawn the scene. Only in the Built-in Render Pipeline."
+    },
+    {
+      "name": "OnRenderImage",
+      "parameters": "RenderTexture source, RenderTexture destination",
+      "can_be_coroutine": true,
+      "summary": "Called after the camera has drawn its image, to change it. Only in the Built-in Render Pipeline. The result has to be written to `destination`."
+    },
+    {
+      "name": "OnGUI",
+      "summary": "Called for every event of the immediate mode interface (IMGUI), several times in a frame."
+    },
+    {
+      "name": "OnDrawGizmos",
+      "summary": "Called in the editor to draw gizmos, which are always shown and can be clicked."
+    },
+    {
+      "name": "OnDrawGizmosSelected",
+      "can_be_coroutine": true,
+      "summary": "Called in the editor to draw gizmos while the object is selected."
+    },
+    {
+      "name": "OnApplicationFocus",
+      "parameters": "bool hasFocus",
+      "can_be_coroutine": true,
+      "summary": "Called when the game gets or loses the focus."
+    },
+    {
+      "name": "OnApplicationPause",
+      "parameters": "bool isPaused",
+      "can_be_coroutine": true,
+      "summary": "Called when the game is paused or goes on, such as when a phone shows another app."
+    },
+    {
+      "name": "OnApplicationQuit",
+      "can_be_coroutine": true,
+      "summary": "Called before the game ends, and in the editor when play mode stops."
+    },
+    {
+      "name": "OnAnimatorIK",
+      "parameters": "int layerIndex",
+      "can_be_coroutine": true,
+      "summary": "Called by the `Animator` before it updates its inverse kinematics, for every layer with **IK Pass**."
+    },
+    {
+      "name": "OnAnimatorMove",
+      "can_be_coroutine": true,
+      "summary": "Called every frame after the animations were evaluated. The script then has to apply the root motion."
+    },
+    {
+      "name": "OnAudioFilterRead",
+      "parameters": "float[] data, int channels",
+      "can_be_coroutine": true,
+      "summary": "Called for every block of audio, to change or create sound. Runs on the audio thread, where most of Unity must not be used."
+    },
+    {
+      "name": "OnParticleCollision",
+      "parameters": "GameObject other",
+      "can_be_coroutine": true,
+      "summary": "Called when a particle hits a collider, if the particle system sends collision messages."
+    },
+    {
+      "name": "OnParticleTrigger",
+      "can_be_coroutine": true,
+      "summary": "Called when particles meet the conditions of the Triggers module of their system."
+    },
+    {
+      "name": "OnParticleSystemStopped",
+      "can_be_coroutine": true,
+      "summary": "Called when all particles of the system are gone and no new ones come, if its **Stop Action** is **Callback**."
+    },
+    {
+      "name": "OnParticleUpdateJobScheduled",
+      "can_be_coroutine": true,
+      "summary": "Called when the built-in update job of the particle system was scheduled. The place to schedule own particle jobs."
+    },
+    {
+      "name": "OnTransformChildrenChanged",
+      "can_be_coroutine": true,
+      "summary": "Called when the direct children of this object have changed."
+    },
+    {
+      "name": "OnTransformParentChanged",
+      "can_be_coroutine": true,
+      "summary": "Called when this object or one of its parents gets another parent."
+    }
+  ],
+  "ScriptableObject": [
+    {
+      "name": "Awake",
+      "summary": "Called when an instance is created, and when an asset is loaded."
+    },
+    {
+      "name": "OnEnable",
+      "summary": "Called when the object is loaded, also after scripts were compiled."
+    },
+    {
+      "name": "OnDisable",
+      "summary": "Called before the object is unloaded, also before scripts are compiled."
+    },
+    {
+      "name": "OnDestroy",
+      "summary": "Called before the object is destroyed."
+    },
+    {
+      "name": "OnValidate",
+      "summary": "Called in the editor when the object is loaded or a value changes in the Inspector. The place to keep values in their limits."
+    },
+    {
+      "name": "Reset",
+      "summary": "Called in the editor when **Reset** is chosen. The place for default values."
+    }
+  ],
+  "Editor": [
+    {
+      "name": "OnSceneGUI",
+      "summary": "Called for events in the Scene view while the inspected object is selected. The place to draw with `Handles`."
+    },
+    {
+      "name": "HasFrameBounds",
+      "returns": "bool",
+      "summary": "Asked when the selection is framed in the Scene view. Return `true` to decide with `OnGetFrameBounds` what is shown."
+    },
+    {
+      "name": "OnGetFrameBounds",
+      "returns": "Bounds",
+      "summary": "Asked for the area that is shown when the selection is framed, if `HasFrameBounds` returns `true`."
+    }
+  ],
+  "EditorWindow": [
+    {
+      "name": "CreateGUI",
+      "summary": "Called once the window can be built. The place to add elements of UI Toolkit to `rootVisualElement`."
+    },
+    {
+      "name": "OnGUI",
+      "summary": "Called for every event of the immediate mode interface (IMGUI), several times in a frame."
+    },
+    {
+      "name": "Update",
+      "summary": "Called many times each second while the window is visible."
+    },
+    {
+      "name": "OnInspectorUpdate",
+      "summary": "Called ten times each second. A calmer place for repaints than `Update`."
+    },
+    {
+      "name": "OnFocus",
+      "summary": "Called when the window gets the keyboard focus."
+    },
+    {
+      "name": "OnLostFocus",
+      "summary": "Called when the window loses the keyboard focus."
+    },
+    {
+      "name": "OnSelectionChange",
+      "summary": "Called when something else is selected in the editor."
+    },
+    {
+      "name": "OnHierarchyChange",
+      "summary": "Called when an object or a group of objects in the hierarchy has changed."
+    },
+    {
+      "name": "OnProjectChange",
+      "summary": "Called when the files of the project have changed."
+    },
+    {
+      "name": "OnBecameVisible",
+      "summary": "Called when the window becomes visible, such as when its tab is chosen."
+    },
+    {
+      "name": "OnBecameInvisible",
+      "summary": "Called when the window is no longer visible, such as behind another tab."
+    }
+  ],
+  "ScriptableWizard": [
+    {
+      "name": "OnWizardCreate",
+      "summary": "Called when the **Create** button is clicked."
+    },
+    {
+      "name": "OnWizardOtherButton",
+      "summary": "Called when the second button is clicked."
+    },
+    {
+      "name": "OnWizardUpdate",
+      "summary": "Called when the wizard opens, and whenever somebody changes a value in it."
+    }
+  ],
+  "StateMachineBehaviour": [
+    {
+      "name": "OnStateEnter",
+      "parameters": "Animator animator, AnimatorStateInfo stateInfo, int layerIndex",
+      "modifiers": "public override",
+      "summary": "Called on the first frame of a state."
+    },
+    {
+      "name": "OnStateUpdate",
+      "parameters": "Animator animator, AnimatorStateInfo stateInfo, int layerIndex",
+      "modifiers": "public override",
+      "summary": "Called every frame of a state between the first and the last one."
+    },
+    {
+      "name": "OnStateExit",
+      "parameters": "Animator animator, AnimatorStateInfo stateInfo, int layerIndex",
+      "modifiers": "public override",
+      "summary": "Called on the last frame of a state."
+    },
+    {
+      "name": "OnStateMove",
+      "parameters": "Animator animator, AnimatorStateInfo stateInfo, int layerIndex",
+      "modifiers": "public override",
+      "summary": "Called right after `OnAnimatorMove`. The place to change root motion."
+    },
+    {
+      "name": "OnStateIK",
+      "parameters": "Animator animator, AnimatorStateInfo stateInfo, int layerIndex",
+      "modifiers": "public override",
+      "summary": "Called right after `OnAnimatorIK`. The place to change inverse kinematics."
+    },
+    {
+      "name": "OnStateMachineEnter",
+      "parameters": "Animator animator, int stateMachinePathHash",
+      "modifiers": "public override",
+      "summary": "Called when a transition enters a state machine, but not when it starts in there."
+    },
+    {
+      "name": "OnStateMachineExit",
+      "parameters": "Animator animator, int stateMachinePathHash",
+      "modifiers": "public override",
+      "summary": "Called when a transition leaves a state machine through its Exit node."
+    }
+  ],
+  "AssetPostprocessor": [
+    {
+      "name": "OnPostprocessAllAssets",
+      "parameters": "string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths",
+      "modifiers": "private static",
+      "summary": "Called after assets were imported, deleted or moved, with all of their paths."
+    },
+    {
+      "name": "OnPreprocessAsset",
+      "summary": "Called before any asset is imported. The place to change its `assetImporter`."
+    },
+    {
+      "name": "OnPreprocessTexture",
+      "summary": "Called before a texture is imported. The place to change its import settings."
+    },
+    {
+      "name": "OnPostprocessTexture",
+      "parameters": "Texture2D texture",
+      "summary": "Called after a texture was imported, before it is compressed."
+    },
+    {
+      "name": "OnPostprocessSprites",
+      "parameters": "Texture2D texture, Sprite[] sprites",
+      "summary": "Called after the sprites of a texture were created."
+    },
+    {
+      "name": "OnPostprocessCubemap",
+      "parameters": "Cubemap texture",
+      "summary": "Called after a cubemap was imported."
+    },
+    {
+      "name": "OnPreprocessModel",
+      "summary": "Called before a model is imported. The place to change its import settings."
+    },
+    {
+      "name": "OnPostprocessModel",
+      "parameters": "GameObject gameObject",
+      "summary": "Called after a model was imported, before its prefab is created."
+    },
+    {
+      "name": "OnPostprocessMeshHierarchy",
+      "parameters": "GameObject root",
+      "summary": "Called for every root object of a model when its hierarchy of transforms is complete."
+    },
+    {
+      "name": "OnPostprocessGameObjectWithUserProperties",
+      "parameters": "GameObject gameObject, string[] propNames, object[] values",
+      "summary": "Called for every object of a model that has user properties."
+    },
+    {
+      "name": "OnPreprocessAnimation",
+      "summary": "Called before the animations of a model are imported. The place to change their import settings."
+    },
+    {
+      "name": "OnPostprocessAnimation",
+      "parameters": "GameObject root, AnimationClip clip",
+      "summary": "Called after an animation clip of a model was imported."
+    },
+    {
+      "name": "OnPreprocessMaterialDescription",
+      "parameters": "MaterialDescription description, Material material, AnimationClip[] materialAnimation",
+      "summary": "Called for every material of a model, to decide how it becomes a material of Unity."
+    },
+    {
+      "name": "OnPostprocessMaterial",
+      "parameters": "Material material",
+      "summary": "Called after a material of a model was imported."
+    },
+    {
+      "name": "OnAssignMaterialModel",
+      "parameters": "Material material, Renderer renderer",
+      "returns": "Material",
+      "summary": "Asked which material a renderer of a model gets. Return `null` for the usual one."
+    },
+    {
+      "name": "OnPreprocessAudio",
+      "summary": "Called before an audio file is imported. The place to change its import settings."
+    },
+    {
+      "name": "OnPostprocessAudio",
+      "parameters": "AudioClip clip",
+      "summary": "Called after an audio file was imported."
+    },
+    {
+      "name": "OnPostprocessPrefab",
+      "parameters": "GameObject gameObject",
+      "summary": "Called after a prefab was imported."
+    },
+    {
+      "name": "OnPreprocessSpeedTree",
+      "summary": "Called before a SpeedTree asset is imported."
+    },
+    {
+      "name": "OnPostprocessSpeedTree",
+      "parameters": "GameObject gameObject",
+      "summary": "Called after a SpeedTree asset was imported."
+    },
+    {
+      "name": "OnPostprocessAssetbundleNameChanged",
+      "parameters": "string assetPath, string previousAssetBundleName, string newAssetBundleName",
+      "summary": "Called when an asset was assigned to another asset bundle."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+    "name": "HermuxCode.Ide.Editor",
+    "rootNamespace": "HermuxCode.Ide",
+    "includePlatforms": ["Editor"],
+    "autoReferenced": false
+}
