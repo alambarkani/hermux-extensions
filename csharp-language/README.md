@@ -14,7 +14,7 @@ IntelliSense for C# with [csharp-ls](https://github.com/razzmatazz/csharp-langua
 
 ## Requirements
 
-- HermuxCode 0.11.0 or later
+- HermuxCode 1.3.0 or later
 - The [.NET 11 SDK](https://dotnet.microsoft.com/download). Projects can still target older versions such as `net8.0`.
 
 The .NET tool `csharp-ls` does not have to be installed.

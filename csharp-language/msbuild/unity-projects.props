@@ -1,0 +1,9 @@
+<Project>
+  <!-- MSBuild imports this into every project, but only those that Unity generates have their output in Temp\obj.
+       They list all files and use no NuGet packages. Without these properties, each of them would make MSBuild search
+       the whole folder, including Library, and need a restore whenever Unity has emptied its Temp folder. -->
+  <PropertyGroup Condition="$(BaseIntermediateOutputPath.Replace('\', '/').StartsWith('Temp/obj/')) And Exists('$(MSBuildProjectDirectory)/ProjectSettings/ProjectVersion.txt')">
+    <DefaultItemExcludes>**/*</DefaultItemExcludes>
+    <ProjectAssetsFile>$(MSBuildThisFileDirectory)no-packages.assets.json</ProjectAssetsFile>
+  </PropertyGroup>
+</Project>

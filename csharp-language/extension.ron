@@ -1,12 +1,13 @@
 (
     name: "C#",
-    version: "0.1.0",
-    minimum_editor_version: "0.11.0",
+    version: "0.2.0",
+    minimum_editor_version: "1.3.0",
     description: "Understands C# with csharp-ls, which is included.",
     language_servers: [
         (
             command: "dotnet",
             arguments: ["bin/CSharpLanguageServer.dll", "server", "--stdio"],
+            environment: { "CustomBeforeMicrosoftCommonProps": "{extension}/msbuild/unity-projects.props" },
             languages: { "C#": "csharp" },
             token_kinds: {
                 "field": "property",
