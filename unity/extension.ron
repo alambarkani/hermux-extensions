@@ -1,0 +1,13 @@
+(
+    name: "Unity",
+    version: "0.1.0",
+    minimum_editor_version: "1.1.0",
+    description: "Suggests and explains the messages that Unity sends to scripts, such as Update and OnCollisionEnter.",
+    language_servers: [
+        (
+            command: "bin/unity",
+            languages: { "C#": "csharp" },
+            is_supplement: true,
+        ),
+    ],
+)
