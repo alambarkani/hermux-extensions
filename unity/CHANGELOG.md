@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The instructions no longer need the package for Unity.
+
 ## 0.2.0
 
 - Hides `.meta` files and the project files that Unity generates. **Show Hidden Files** in the settings of HermuxCode lists them again.

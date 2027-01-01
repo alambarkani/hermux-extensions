@@ -16,19 +16,13 @@ It knows the messages of `MonoBehaviour`, `ScriptableObject`, `Editor`, `EditorW
 
 ## Open scripts from Unity
 
-This needs a package in every Unity project that you open from Unity, for Unity 6 or later on Windows:
+1. In Unity, open **Edit > Preferences > External Tools**.
+2. Under **External Script Editor**, choose **Browse** and then `hermux-code.exe`, which is in `%LOCALAPPDATA%\Programs\HermuxCode-egui`. Unity shows it as "Visual Studio Code", because its own package for code editors takes HermuxCode for it.
+3. Below, leave only **Embedded packages** and **Local packages** checked, and choose **Regenerate project files**. Every other box adds projects that the C# extension has to load first. Check **Registry packages** if you want to go to definitions inside of Unity's packages. Loading can then take more than a minute.
 
-1. In Unity, open **Window > Package Manager** (in newer versions **Window > Package Management > Package Manager**), then **+ > Install package from git URL**, and enter:
+Scripts and errors in the Console then open in HermuxCode at their line, in the window that already shows the project.
 
-   ```text
-   https://github.com/alambarkani/hermux-extensions.git?path=/unity-package
-   ```
-
-2. Choose **HermuxCode** under **Edit > Preferences > External Tools > External Script Editor**.
-
-Scripts and errors in the Console then open in HermuxCode at their line, in the window that already shows the project. The package also writes the C# project files that the C# extension needs, so open a script from Unity once before you expect suggestions.
-
-If Unity shows HermuxCode as "Visual Studio Code", the package is missing in this project. Scripts then still open, but Unity writes project files for every package, which makes the C# extension start slowly.
+This needs Unity's package **Visual Studio Editor**, which new projects contain, and the C# extension 0.2.0 or later. The [package for HermuxCode](https://github.com/alambarkani/hermux-extensions/tree/main/unity-package) is optional: Unity then shows the right name, and leaves registry packages out by itself.
 
 ## Use
 

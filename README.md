@@ -7,13 +7,13 @@ The official extensions for [HermuxCode](https://github.com/alambarkani/hermux-c
 | [C#](csharp-language) | Suggestions, parameter hints, explanations, errors, quick fixes, formatting, definitions, references, colors by meaning and renaming with csharp-ls, which is included. Needs the .NET 11 SDK |
 | [Discord Presence](discord-presence) | Shows what you are working on in your Discord profile |
 | [Rust](rust-language) | Suggestions, parameter hints, explanations, errors, quick fixes, formatting, definitions, references, colors by meaning and renaming with rust-analyzer, which is included |
-| [Unity](unity) | Suggests and explains the messages that Unity sends to scripts. Its [package](unity-package) opens scripts from Unity |
+| [Unity](unity) | Suggests and explains the messages that Unity sends to scripts, and hides the files that only Unity needs |
 
 ## Develop
 
 Every extension has a folder of its own, named with lowercase letters, digits and hyphens. The [documentation of HermuxCode](https://github.com/alambarkani/hermux-code/blob/main/docs/extensions.md) describes what belongs into its `extension.ron`.
 
-`unity-package` is not an extension, but a package for Unity. Projects get it straight from this repository, so a new version is published as soon as it is pushed. Raise the `version` in its `package.json` for that.
+`unity-package` is not an extension, but an optional package for Unity. Projects get it straight from this repository, so a new version is published as soon as it is pushed. Raise the `version` in its `package.json` for that.
 
 Programs that an extension brings along have their source in `programs`, in a folder with the name of the extension. This builds them into the `bin` folders of the extensions, which Git ignores:
 

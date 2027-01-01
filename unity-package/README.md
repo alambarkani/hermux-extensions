@@ -2,6 +2,8 @@
 
 Opens scripts and errors from Unity in [HermuxCode](https://github.com/alambarkani/hermux-code) 1.1.0 or later at their line, and writes the C# project files that its C# extension needs. For Unity 6 or later on Windows.
 
+It is optional: Unity also opens scripts in HermuxCode without it, but calls it "Visual Studio Code". The [Unity extension](../unity/README.md#open-scripts-from-unity) explains how.
+
 ## Install
 
 1. In the Package Manager of Unity, choose **+ > Install package from git URL** and enter:
