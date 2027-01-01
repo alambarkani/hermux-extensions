@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- HermuxCode is never taken for Visual Studio Code, whichever package Unity loads first.
+
 ## 0.1.0
 
 - HermuxCode can be chosen as the external script editor.

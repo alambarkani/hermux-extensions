@@ -20,8 +20,11 @@ namespace HermuxCode.Ide
         static HermuxCodeEditor()
         {
             var isMainProcess = ProcessService.level == ProcessLevel.Main && !AssetDatabase.IsAssetImportWorkerProcess();
-            if (isMainProcess)
-                CodeEditor.Register(new HermuxCodeEditor());
+            if (!isMainProcess)
+                return;
+
+            CodeEditor.Register(new HermuxCodeEditor());
+            Precedence.Claim();
         }
 
         public CodeEditor.Installation[] Installations => Installation.Find().ToArray();
